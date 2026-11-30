@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBROSHOP — Обувь и кроссовки в Бишкеке</title>
+<meta name="description" content="IBROSHOP — магазин обуви и кроссовок в Бишкеке. ТЦ Евразия, 3 этаж, островок 324. Доставка по Кыргызстану.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a09; --bg2:#12100d; --card:#151310; --line:#2b2519;
+  --text:#f3ece0; --muted:#a39a88; --acc:#c9a45c; --acc-ink:#0b0a09;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.logo-word{font-family:'Playfair Display',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(11,10,9,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{width:48px;height:48px;border-radius:50%;background:#000;border:2px solid var(--acc);display:grid;place-items:center;text-align:center;line-height:1}
+.logo-badge b{font-family:'Playfair Display';font-size:8.5px;font-weight:900;letter-spacing:-.2px}
+.logo-badge i{display:block;font-style:normal;font-size:3.6px;color:var(--muted);margin-top:2px;letter-spacing:.2px}
+.logo-word{font-weight:900;font-size:20px;letter-spacing:-.5px}
+.logo-word span{color:var(--acc)}
+nav{display:flex;gap:6px}
+nav button{background:none;border:0;color:var(--muted);font:600 14px 'Manrope';padding:10px 16px;border-radius:99px;cursor:pointer;transition:.25s}
+nav button:hover{color:var(--text)}
+nav button.active{background:var(--acc);color:var(--acc-ink)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer}
+
+/* ---------- tabs ---------- */
+.tab{display:none;animation:in .5s ease}
+.tab.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:90px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(201,164,92,.22),transparent 65%);pointer-events:none}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-size:13px;color:var(--muted);background:var(--bg2)}
+.pill::before{content:"";width:8px;height:8px;background:var(--acc);border-radius:50%;box-shadow:0 0 12px var(--acc)}
+.hero h1{font-size:clamp(38px,7.2vw,92px);line-height:1.02;font-weight:900;letter-spacing:-2px;margin:26px 0 22px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{max-width:540px;color:var(--muted);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:99px;font-weight:700;font-size:15px;border:1px solid var(--line);cursor:pointer;transition:.25s;background:transparent;color:var(--text);font-family:inherit}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary:hover{box-shadow:0 10px 30px rgba(201,164,92,.28)}
+.hero-shoe{position:absolute;right:-30px;bottom:20px;width:min(560px,52vw);opacity:.95;transform:rotate(-12deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+
+.marquee{border-block:1px solid var(--line);background:var(--acc);color:var(--acc-ink);overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;padding:14px 0;font-family:'Playfair Display';font-weight:700;font-size:15px;animation:mq 28s linear infinite}
+.marquee span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.s{padding:84px 0}
+.eyebrow{color:var(--acc);font:700 13px 'Manrope';letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(28px,4.4vw,52px);line-height:1.08;letter-spacing:-1px;margin:12px 0 16px}
+.sub{color:var(--muted);max-width:560px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.3s}
+.card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{border-left:2px solid var(--acc);padding-left:18px}
+.stat b{font:900 clamp(28px,4vw,46px) 'Playfair Display';display:block;letter-spacing:-1px}
+.stat span{color:var(--muted);font-size:14px}
+
+.banner{margin-top:50px;border-radius:30px;padding:54px;background:linear-gradient(120deg,#1b1812,#0e0c09);border:1px solid var(--line);display:flex;gap:30px;justify-content:space-between;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.banner::after{content:"SALE";position:absolute;right:30px;top:-20px;font:900 150px 'Playfair Display';color:rgba(201,164,92,.06)}
+.banner h3{font-size:clamp(22px,3vw,34px);max-width:520px;position:relative}
+
+/* ---------- catalog ---------- */
+.page-head{padding:70px 0 10px}
+.page-head h1{font-size:clamp(34px,5.6vw,68px);font-weight:900;letter-spacing:-1.5px;line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 8px}
+.chip{background:var(--bg2);border:1px solid var(--line);color:var(--muted);padding:10px 20px;border-radius:99px;font:600 14px 'Manrope';cursor:pointer;transition:.2s}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s}
+.prod:hover{transform:translateY(-5px);border-color:var(--acc)}
+.prod .ph{aspect-ratio:1/1;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,#26211a,#0e0c09)}
+.prod .ph svg{width:84%;transition:.4s}
+.prod:hover .ph svg{transform:rotate(-8deg) scale(1.06)}
+.tag{position:absolute;left:14px;top:14px;background:var(--acc);color:var(--acc-ink);font:700 11px 'Manrope';padding:5px 11px;border-radius:99px;letter-spacing:.5px}
+.prod .info{padding:18px 20px 22px}
+.prod h3{font-size:14px;margin-bottom:4px}
+.prod small{color:var(--muted);font-size:13px;display:block;margin-bottom:14px}
+.prod a{font-weight:700;font-size:13px;color:var(--acc)}
+.note{margin-top:34px;padding:18px 22px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:14px}
+
+/* ---------- about / delivery / contacts ---------- */
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.visual{aspect-ratio:1/1.05;border-radius:30px;background:radial-gradient(circle at 30% 20%,rgba(201,164,92,.2),transparent 55%),#12100d;border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.big-badge{width:56%;aspect-ratio:1;border-radius:50%;background:#000;border:3px solid var(--acc);display:grid;place-items:center;text-align:center;box-shadow:0 0 80px rgba(201,164,92,.2)}
+.big-badge b{font:900 clamp(22px,4vw,44px) 'Playfair Display';display:block;line-height:1}
+.big-badge small{display:block;color:var(--muted);font-size:clamp(8px,1.1vw,12px);margin-top:10px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:40px}
+.step{counter-increment:s;display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.step::before{content:counter(s);flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:900 16px 'Playfair Display'}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+.contact-list{display:grid;gap:14px;margin-top:30px}
+.c-item{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;transition:.25s}
+a.c-item:hover{border-color:var(--acc);transform:translateX(5px)}
+.c-item .ico{margin:0;flex:none}
+.c-item b{display:block;font-size:16px}
+.c-item span{color:var(--muted);font-size:14px}
+.reviews-box{text-align:center;padding:60px 30px;background:var(--card);border:1px solid var(--line);border-radius:30px;margin-top:44px}
+.reviews-box .ico{margin:0 auto 20px;width:68px;height:68px;font-size:32px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:50px 0 30px;margin-top:40px;background:var(--bg2)}
+.f-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.f-top p{color:var(--muted);font-size:14px;max-width:320px;margin-top:14px}
+.f-links{display:flex;gap:26px;flex-wrap:wrap}
+.f-links a,.f-links button{color:var(--muted);font:600 14px 'Manrope';background:none;border:0;cursor:pointer}
+.f-links a:hover,.f-links button:hover{color:var(--acc)}
+.copy{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .grid4,.products,.stats{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .hero-shoe{position:relative;right:auto;bottom:auto;width:100%;margin-top:30px;transform:rotate(-8deg)}
+}
+@media(max-width:820px){
+  .burger{display:block}
+  nav{position:absolute;top:74px;left:0;right:0;background:var(--bg);flex-direction:column;padding:14px 20px 22px;border-bottom:1px solid var(--line);display:none}
+  nav.open{display:flex}
+  nav button{text-align:left;padding:14px 16px;font-size:16px}
+  .banner{padding:34px 26px}
+}
+@media(max-width:520px){
+  .products{gap:12px}
+  .prod .info{padding:14px}
+  .hero{padding:56px 0 40px}
+  section.s{padding:56px 0}
+}
+.logo-badge b,.big-badge b{color:#fff}.logo-badge i,.big-badge small{color:#bdb8aa}.big-badge small{font-weight:500}
+.hero h1,.page-head h1{font-weight:700;letter-spacing:-1px}
+.btn.primary,.nav-active,nav button.active,.tag,.step::before{background:linear-gradient(135deg,#e8cd8e,#b8913f)}
+.marquee{background:linear-gradient(90deg,#b8913f,#e8cd8e,#b8913f)}
+.eyebrow{letter-spacing:3px}
+.logo-badge b,.big-badge b{color:#e8cd8e}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="logo" data-go="home">
+      <div class="logo-badge"><div><b>IBROSHOP</b><i>Ты носишь стиль — а не обувь</i></div></div>
+      <div class="logo-word">IBRO<span>SHOP</span></div>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav id="nav">
+      <button data-go="home" class="active">Главная</button>
+      <button data-go="catalog">Каталог</button>
+      <button data-go="about">О нас</button>
+      <button data-go="delivery">Доставка</button>
+      <button data-go="reviews">Отзывы</button>
+      <button data-go="contacts">Контакты</button>
+    </nav>
+  </div>
+</header>
+
+<!-- reusable sneaker drawing -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="shoe" viewBox="0 0 400 220">
+      <path d="M20 150c0-18 8-26 22-30l60-18c14-4 22-14 28-30l8-22c3-8 12-10 19-5l32 22c10 7 22 10 34 10h58c30 0 62 14 80 42 8 12 10 24 10 34v10c0 8-6 14-14 14H34c-8 0-14-6-14-14z" fill="currentColor" opacity=".95"/>
+      <path d="M20 168h360v16c0 8-6 14-14 14H34c-8 0-14-6-14-14z" fill="#e9dfc8"/>
+      <path d="M150 62l40 28M168 48l40 28M186 38l36 24" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <path d="M60 138c60 4 150 0 250-18" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" opacity=".28" fill="none"/>
+      <path d="M250 110c40-6 80 4 104 30" stroke="#f4f4f0" stroke-width="7" stroke-linecap="round" opacity=".85" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="tab active" id="home">
+  <div class="hero">
+    <div class="wrap">
+      <span class="pill">Бишкек · ТЦ Евразия · 3 этаж</span>
+      <h1>Ты носишь <em>стиль</em> — а не обувь</h1>
+      <p class="lead">Кроссовки и обувь для тех, кто выбирает характер. Приходи в магазин или заказывай онлайн — доставим по всему Кыргызстану.</p>
+      <div class="cta">
+        <button class="btn primary" data-go="catalog">Смотреть каталог →</button>
+        <a class="btn" href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+      <svg class="hero-shoe" style="color:#2a241a"><use href="#shoe"/></svg>
+    </div>
+  </div>
+
+  <div class="marquee"><div>
+    <span>КРОССОВКИ</span>✦<span>ОБУВЬ</span>✦<span>НОВЫЕ ПОСТУПЛЕНИЯ</span>✦<span>ПОДАРОЧНЫЙ BOX</span>✦<span>ДОСТАВКА ПО КЫРГЫЗСТАНУ</span>✦<span>СКИДКИ</span>✦
+    <span>КРОССОВКИ</span>✦<span>ОБУВЬ</span>✦<span>НОВЫЕ ПОСТУПЛЕНИЯ</span>✦<span>ПОДАРОЧНЫЙ BOX</span>✦<span>ДОСТАВКА ПО КЫРГЫЗСТАНУ</span>✦<span>СКИДКИ</span>✦
+  </div></div>
+
+  <section class="s">
+    <div class="wrap">
+      <span class="eyebrow">Почему IBROSHOP</span>
+      <h2>Обувь, в которой хочется идти</h2>
+      <p class="sub">Мы следим за трендами и собираем на полках то, что действительно носят.</p>
+      <div class="grid3">
+        <div class="card"><div class="ico">👟</div><h3>Актуальные модели</h3><p>Регулярные новые поступления — следи за обновлениями в нашем Instagram.</p></div>
+        <div class="card"><div class="ico">🎁</div><h3>Подарочный Box</h3><p>Красивая упаковка для близких: подарок, который запомнится.</p></div>
+        <div class="card"><div class="ico">📦</div><h3>Доставка по стране</h3><p>Отправляем заказы по Кыргызстану — Кыргызстан ичи жеткирип беребиз.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>14,2K</b><span>подписчиков в Instagram</span></div>
+        <div class="stat"><b>494</b><span>публикации</span></div>
+        <div class="stat"><b>2</b><span>филиала — мужской и женский</span></div>
+        <div class="stat"><b>КР</b><span>доставка по Кыргызстану</span></div>
+      </div>
+      <div class="banner">
+        <h3>Скидки и распродажи — смотри актуальные в Instagram</h3>
+        <a class="btn primary" href="https://www.instagram.com/ibroshop_/" target="_blank" rel="noopener" style="position:relative">Открыть @ibroshop_</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CATALOG ================= -->
+<div class="tab" id="catalog">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Каталог</span>
+      <h1>Обувь и кроссовки</h1>
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="all">Все</button>
+        <button class="chip" data-f="new">Новинки</button>
+        <button class="chip" data-f="men">Мужские</button>
+        <button class="chip" data-f="women">Женские</button>
+        <button class="chip" data-f="sale">Скидки</button>
+      </div>
+    </div>
+    <div class="products" id="products"></div>
+    <div class="note">ℹ️ Это шаблон каталога: добавьте реальные фото, названия и цены моделей. Актуальные поступления — в Instagram магазина.</div>
+  </div>
+  <div style="height:60px"></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="tab" id="about">
+  <div class="wrap">
+    <section class="s">
+      <div class="two">
+        <div>
+          <span class="eyebrow">О нас</span>
+          <h2>IBROSHOP — магазин, где обувь становится стилем</h2>
+          <p class="sub" style="max-width:none;margin-bottom:16px">Мы — обувной магазин в Бишкеке. Наш девиз: «Ты носишь стиль — а не обувь». Мы подбираем модели, которые выглядят круто и подходят на каждый день.</p>
+          <p class="sub" style="max-width:none">Наш магазин находится в ТЦ Евразия на 3 этаже. Для девушек работает второй филиал — IBRO WOMAN. Если не можешь приехать — оформи заказ онлайн, мы доставим по Кыргызстану.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://www.instagram.com/ibroshop_/" target="_blank" rel="noopener">Instagram магазина</a>
+            <a class="btn" href="https://www.instagram.com/ibro_woman/" target="_blank" rel="noopener">IBRO WOMAN</a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="big-badge"><div><b>IBROSHOP</b><small>Ты носишь стиль — а не обувь</small></div></div>
+        </div>
+      </div>
+      <div class="grid4">
+        <div class="card"><div class="ico">📍</div><h3>Бишкек</h3><p>ТЦ Евразия, 3 этаж, островок 324.</p></div>
+        <div class="card"><div class="ico">👩</div><h3>IBRO WOMAN</h3><p>Второй филиал — женская обувь.</p></div>
+        <div class="card"><div class="ico">🎁</div><h3>Gift Box</h3><p>Подарочная упаковка для любого случая.</p></div>
+        <div class="card"><div class="ico">💬</div><h3>На связи</h3><p>Отвечаем в WhatsApp и Instagram.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= DELIVERY ================= -->
+<div class="tab" id="delivery">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Доставка</span>
+      <h1>Доставка по всему Кыргызстану</h1>
+      <p class="sub" style="margin-top:18px">Кыргызстан ичи жеткирип берүү бар. Закажи в пару шагов — мы привезём.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Выбери модель</h3><p>Посмотри каталог или наш Instagram и выбери понравившуюся пару.</p></div></div>
+      <div class="step"><div><h3>Напиши нам</h3><p>Отправь сообщение в WhatsApp или Instagram: модель, размер и город доставки.</p></div></div>
+      <div class="step"><div><h3>Подтверди заказ</h3><p>Менеджер уточнит детали, сроки и стоимость доставки.</p></div></div>
+      <div class="step"><div><h3>Получи обувь</h3><p>Курьер или транспортная компания привезёт заказ в твой город.</p></div></div>
+    </div>
+    <div class="cta" style="margin:34px 0 70px">
+      <a class="btn primary" href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<div class="tab" id="reviews">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Отзывы</span>
+      <h1>Живые отзывы покупателей</h1>
+      <p class="sub" style="margin-top:18px">Мы собираем настоящие отзывы клиентов в Instagram — смотри их в актуальном разделе «Живые отзывы».</p>
+    </div>
+    <div class="reviews-box">
+      <div class="ico">⭐</div>
+      <h2 style="font-size:28px">Отзывы — в нашем Instagram</h2>
+      <p class="sub" style="margin:0 auto 26px">Реальные фото и сообщения от клиентов хранятся в закреплённых историях.</p>
+      <a class="btn primary" href="https://www.instagram.com/ibroshop_/" target="_blank" rel="noopener">Смотреть отзывы</a>
+    </div>
+  </div>
+  <div style="height:70px"></div>
+</div>
+
+<!-- ================= CONTACTS ================= -->
+<div class="tab" id="contacts">
+  <div class="wrap">
+    <section class="s">
+      <div class="two">
+        <div>
+          <span class="eyebrow">Контакты</span>
+          <h2>Приходи в магазин или пиши онлайн</h2>
+          <div class="contact-list">
+            <div class="c-item"><div class="ico">📍</div><div><b>Бишкек, ТЦ Евразия</b><span>3 этаж, островок 324</span></div></div>
+            <a class="c-item" href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener"><div class="ico">💬</div><div><b>WhatsApp</b><span>Быстрый заказ и вопросы</span></div></a>
+            <a class="c-item" href="https://www.instagram.com/ibroshop_/" target="_blank" rel="noopener"><div class="ico">📸</div><div><b>@ibroshop_</b><span>Основной Instagram магазина</span></div></a>
+            <a class="c-item" href="https://www.instagram.com/ibro_woman/" target="_blank" rel="noopener"><div class="ico">👠</div><div><b>@ibro_woman</b><span>Наш второй филиал</span></div></a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="big-badge"><div><b>IBROSHOP</b><small>Ты носишь стиль — а не обувь</small></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="logo">
+          <div class="logo-badge"><div><b>IBROSHOP</b><i>Ты носишь стиль — а не обувь</i></div></div>
+          <div class="logo-word">IBRO<span>SHOP</span></div>
+        </div>
+        <p>Обувной магазин в Бишкеке. ТЦ Евразия, 3 этаж, островок 324.</p>
+      </div>
+      <div class="f-links">
+        <button data-go="catalog">Каталог</button>
+        <button data-go="about">О нас</button>
+        <button data-go="delivery">Доставка</button>
+        <button data-go="reviews">Отзывы</button>
+        <button data-go="contacts">Контакты</button>
+        <a href="https://www.instagram.com/ibroshop_/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> IBROSHOP. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const navBtns=[...document.querySelectorAll('nav button')];
+function go(id){
+  if(!document.getElementById(id)) id='home';
+  tabs.forEach(t=>t.classList.toggle('active',t.id===id));
+  navBtns.forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-go]');
+  if(el){e.preventDefault();go(el.dataset.go)}
+});
+document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('open');
+go((location.hash||'#home').slice(1));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// catalog
+const items=[
+  {n:'Модель 01',c:'Кроссовки',t:['men','new'],col:'#e9dfc8',tag:'NEW'},
+  {n:'Модель 02',c:'Кроссовки',t:['men','sale'],col:'#8a6a2f',tag:'SALE'},
+  {n:'Модель 03',c:'Женские',t:['women','new'],col:'#d8b4a0',tag:'NEW'},
+  {n:'Модель 04',c:'Кроссовки',t:['men'],col:'#4a4235'},
+  {n:'Модель 05',c:'Женские',t:['women'],col:'#b8b2a4'},
+  {n:'Модель 06',c:'Кроссовки',t:['men','new'],col:'#c9a45c',tag:'NEW'},
+  {n:'Модель 07',c:'Женские',t:['women','sale'],col:'#e9d3a8',tag:'SALE'},
+  {n:'Модель 08',c:'Кроссовки',t:['men'],col:'#6b5428'}
+];
+const wrap=document.getElementById('products');
+function render(f){
+  wrap.innerHTML=items.filter(i=>f==='all'||i.t.includes(f)).map(i=>`
+    <div class="prod">
+      <div class="ph">${i.tag?`<span class="tag">${i.tag}</span>`:''}
+        <svg viewBox="0 0 400 220" style="color:${i.col}"><use href="#shoe"/></svg></div>
+      <div class="info"><h3>${i.n}</h3><small>${i.c}</small>
+      <a href="https://wa.me/996XXXXXXXXX" target="_blank" rel="noopener">Узнать цену →</a></div>
+    </div>`).join('');
+}
+render('all');
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+  render(b.dataset.f);
+});
+</script>
+</body>
+</html>
